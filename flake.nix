@@ -10,7 +10,10 @@
         default = nixpkgs.legacyPackages.${system}
           .callPackage ./default.nix {};
       });
-
-      homeManagerModules.default = import ./hm-module.nix;
+      
+      homeManagerModules.default = {
+        imports = [ ./hm-module.nix ];
+        _module.args.self = self;
+      };
     };
 }

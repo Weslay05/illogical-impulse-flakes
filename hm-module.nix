@@ -10,7 +10,6 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.default
-      _module.args.self = self;
     ];
   };
 }

@@ -9,7 +9,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      self.packages.${pkgs.system}.default
+      self.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 }

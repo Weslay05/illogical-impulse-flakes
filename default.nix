@@ -95,6 +95,8 @@ let
     pkgs.fontconfig
     #pkgs.kitty
     pkgs.matugen
+    pkgs.xdg-user-dirs
+    pkgs.xdg-user-dirs-gtk
     #pkgs.otf-space-grotesk # TODO: Not available
     pkgs.starship
 

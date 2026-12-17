@@ -8,10 +8,14 @@ stdenv.mkDerivation {
 
   dontUnpack = true;
 
+  #preInstall = '' '';
+
   installPhase = ''
     mkdir -p $out/bin
 
     cp $src $out/bin/hello-project
     chmod +x $out/bin/hello-project
   '';
+
+  #postInstall = '' '';
 }

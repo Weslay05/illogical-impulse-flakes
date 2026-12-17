@@ -2,20 +2,9 @@
   lib, stdenv, stdenvNoCC, makeWrapper, makeFontsConf,
   quickshellPackage, qt6, kdePackages, fontconfig,
   material-symbols, rubik, nerd-fonts,
-  gsettings-desktop-schemas, fish, ddcutil, brightnessctl, networkmanager, lm_sensors, swappy, wl-clipboard, libqalculate, bash, hyprland,
+  gsettings-desktop-schemas,
   ... }:
 let
-  runtimeDeps = [
-    fish
-    ddcutil
-    brightnessctl
-    networkmanager
-    lm_sensors
-    swappy
-    wl-clipboard
-    libqalculate
-    bash
-  ];
   fontconfig = makeFontsConf {
     fontDirectories = [ material-symbols rubik nerd-fonts.caskaydia-cove ];
   };
@@ -72,8 +61,6 @@ stdenvNoCC.mkDerivation {
 
     makeWrapper ${qs}/bin/qs \
       $out/bin/illogical-impulse \
-      --prefix PATH : "${lib.makeBinPath runtimeDeps}" \
-      --set FONTCONFIG_FILE "${fontconfig}" \
       --add-flags "-p $out/.config/quickshell/ii"
   '';
 }

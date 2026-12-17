@@ -1,6 +1,7 @@
 {
   description = "Illogical Impulse Shell";
   inputs = {
+    nixpkgs = { url = "github:NixOS/nixpkgs/nixos-unstable"; };
     quickshell = { url = "github:quickshell-mirror/quickshell"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
   outputs = { quickshell, self, nixpkgs, ... }:
@@ -16,7 +17,7 @@
       });
       
       homeManagerModules.default = {
-        imports = [ ./hm-module.nix ];
+        imports = [ ./home-module.nix ];
         _module.args.self = self;
       };
     };

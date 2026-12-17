@@ -15,7 +15,6 @@ let
     wl-clipboard
     libqalculate
     bash
-    hyprland
   ];
   fontconfig = makeFontsConf {
     fontDirectories = [ material-symbols rubik nerd-fonts.caskaydia-cove ];
@@ -59,10 +58,10 @@ stdenvNoCC.mkDerivation {
 
   nativeBuildInputs = [ makeWrapper ];
   #buildInputs = [ qs ];
+  #propagatedBuildInputs = runtimeDeps;
+
   dontBuild = true;
   dontPatchShebangs = true;
-
-  #propagatedBuildInputs = runtimeDeps;
 
   installPhase = ''
     mkdir -p $out/.config/quickshell/ii/

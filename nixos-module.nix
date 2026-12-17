@@ -8,20 +8,19 @@ in {
     lib.mkEnableOption "Illogical-Impulse-Shell";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [
-      package
+    environment.systemPackages = [ package ];
 
-      pkgs.lm_sensors pkgs.swappy pkgs.wl-clipboard pkgs.libqalculate pkgs.bash pkgs.jemalloc 
-      pkgs.slurp # Screenshot 
-      pkgs.fuzzel # Search 
-      pkgs.songrec # Music Recognition 
-      pkgs.ddcutil # Advanced Display Info and Control 
-      pkgs.matugen # To convert Wallpaper to Themes 
-      (pkgs.geoclue2.override { withDemoAgent = true; })
+    fonts.fontconfig.enable = true;
 
-      pkgs.bc pkgs.uutils-coreutils-noprefix pkgs.xdg-user-dirs pkgs.yq-go pkgs.tesseract4 # illogical-impulse-basic
-      pkgs.nerd-fonts.noto pkgs.material-symbols # Fonts
-    ];
+    xdg.portal = {
+      enable = true;
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gnome
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-wlr
+        kdePackages.xdg-desktop-portal-kde
+      ];
+    };
 
     systemd.services.illogical-impulse = {
       Unit = {

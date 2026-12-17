@@ -1,0 +1,21 @@
+pkgs.lm_sensors
+pkgs.swappy
+pkgs.wl-clipboard
+pkgs.libqalculate
+pkgs.bash
+pkgs.jemalloc
+pkgs.slurp # Screenshot 
+pkgs.fuzzel # Search 
+pkgs.songrec # Music Recognition
+pkgs.ddcutil # Advanced Display Info and Control 
+pkgs.matugen # To convert Wallpaper to Themes 
+(pkgs.geoclue2.override { withDemoAgent = true; })
+pkgs.bc
+pkgs.uutils-coreutils-noprefix
+pkgs.xdg-user-dirs
+pkgs.yq-go
+pkgs.tesseract4
+pkgs.libsecret # illogical-impulse-basic
+pkgs.material-symbols
+pkgs.nerd-fonts.noto
+pkgs.hyprpolkitagent

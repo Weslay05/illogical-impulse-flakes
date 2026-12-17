@@ -1,60 +1,65 @@
 { 
-  stdenvNoCC, quickshellPackage,
-  qt6, makeWrapper,
-  kdePackages,
-  gsettings-desktop-schemas,
+  lib, stdenvNoCC, quickshellPackage, pkgs,
+  makeWrapper, makeFontsConf,
   ... }:
 let
   qs = quickshellPackage.withModules [
-      qt6.qt5compat
-      qt6.qtbase
-      qt6.qtdeclarative
-      qt6.qtimageformats
-      qt6.qtmultimedia
-      qt6.qtpositioning
-      qt6.qtquicktimeline
-      qt6.qtsensors
-      qt6.qtsvg
-      qt6.qttools
-      qt6.qttranslations
-      qt6.qtvirtualkeyboard
-      qt6.qtwayland
-      ##qt6-avif-image-plugin (TODO: seems not available as nixpkg)
-
-      # KDE
-      kdePackages.kdialog
-      kdePackages.syntax-highlighting
-      kdePackages.kirigami
-      kdePackages.qtwayland
-      kdePackages.qtpositioning
-      kdePackages.qtlocation
-      kdePackages.syntax-highlighting
-      gsettings-desktop-schemas
-      kdePackages.kirigami
-      kdePackages.kdialog
-      kdePackages.syntax-highlighting #syntax-highlighting
+      pkgs.kdePackages.qtwayland
+      pkgs.kdePackages.qtpositioning
+      pkgs.kdePackages.qtlocation
+      pkgs.kdePackages.syntax-highlighting
+      pkgs.gsettings-desktop-schemas
+      # https://nixos.wiki/wiki/Qt
+      # https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-6/srcs.nix
+      pkgs.qt6.qtbase #qt6-base
+      pkgs.qt6.qtdeclarative #qt6-declarative
+      pkgs.qt6.qt5compat #qt6-5compat
+      #pkgs.qt6-avif-image-plugin (TODO: seems not available as nixpkg)
+      pkgs.qt6.qtimageformats #qt6-imageformats
+      pkgs.qt6.qtmultimedia #qt6-multimedia
+      pkgs.qt6.qtquicktimeline #qt6-quicktimeline
+      pkgs.qt6.qtsensors #qt6-sensors
+      pkgs.qt6.qtsvg #qt6-svg
+      pkgs.qt6.qttools #qt6-tools
+      pkgs.qt6.qttranslations #qt6-translations
+      pkgs.qt6.qtvirtualkeyboard #qt6-virtualkeyboard
+      pkgs.qt6.qtwayland #qt6-wayland
+      pkgs.kdePackages.kirigami #kirigami
+      pkgs.kdePackages.kdialog #kdialog
+      pkgs.vulkan-headers #vulkan-headers
+      pkgs.libdrm #libdrm
+      pkgs.cpptrace #cpptrace
+      pkgs.jemalloc #jemalloc
   ];
-
+  common-deps = builtins.filter
+    (line: line != "")
+    (builtins.split "\n" (builtins.readFile ./runtime-deps.txt));
+  runtimeDeps = qs ++ common-deps;
 in
 
 stdenvNoCC.mkDerivation {
   pname = "illogical-impulse";
   version = "1.0";
 
-  src = ./shell;
+  src = ./src;
 
   #dontUnpack = true;
   #dontBuild = true;
   dontPatchShebangs = true;
 
-  buildInputs = [ makeWrapper ];
+  nativeBuildInputs = [ makeWrapper ];
+  propagatedBuildInputs = runtimeDeps;
 
   installPhase = ''
-    mkdir -p $out/.config/quickshell/ii/
-    cp -r . $out/.config/quickshell/ii/
+    mkdir -p "$out/shell"/
+    cp -r ./shell/ "$out"/
+    cp ./launcher.sh "$out"/
 
-    makeWrapper ${qs}/bin/qs \
+    makeWrapper "${pkgs.bash}/bin/sh" \
       $out/bin/illogical-impulse \
-      --add-flags "-p $out/.config/quickshell/ii"
+      --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" \
+      --prefix PATH : "${lib.makeBinPath runtimeDeps}" \
+      --prefix out : "$out" \
+      --add-flags "$out/launcher.sh"
   '';
 }

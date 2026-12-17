@@ -1,11 +1,11 @@
 { 
-  lib, stdenv, stdenvNoCC, makeWrapper, makeFontsConf,
-  quickshellPackage, qt6, kdePackages, fontconfig,
-  material-symbols, rubik, nerd-fonts,
+  stdenvNoCC, quickshell,
+  qt6, makeWrapper,
+  kdePackages,
   gsettings-desktop-schemas,
   ... }:
 let
-  qs = quickshellPackage.withModules [
+  qs = quickshell.withModules [
       qt6.qt5compat
       qt6.qtbase
       qt6.qtdeclarative
@@ -34,6 +34,7 @@ let
       kdePackages.kdialog
       kdePackages.syntax-highlighting #syntax-highlighting
   ];
+
 in
 
 stdenvNoCC.mkDerivation {
@@ -42,12 +43,11 @@ stdenvNoCC.mkDerivation {
 
   src = ./shell;
 
-  nativeBuildInputs = [ makeWrapper ];
-  #buildInputs = [ qs ];
-  #propagatedBuildInputs = runtimeDeps;
+  nativeBuildInputs = [ cmake ninja ]; # Build tools
+  # buildInputs = []; # Build libraries
+  # propagatedBuildInputs = []; # propagated into apps depending on this
 
-  dontBuild = true;
-  dontPatchShebangs = true;
+  #preInstall = '' '';
 
   installPhase = ''
     mkdir -p $out/.config/quickshell/ii/
@@ -61,3 +61,13 @@ stdenvNoCC.mkDerivation {
       --add-flags "-p $out/.config/quickshell/ii"
   '';
 }
+
+=======
+    cp -r . $out/.config/quickshell/ii/
+
+    makeWrapper ${quickshell}/bin/qs \
+      $out/bin/illogical-impulse \
+      --add-flags "-p $out/.config/quickshell/ii"
+  '';
+}
+>>>>>>> 9fdfe3d (First major wall)

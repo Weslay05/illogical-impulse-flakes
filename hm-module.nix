@@ -10,7 +10,6 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = [ package ];
 
-    # Package on User only Layer
     systemd.user.services.hello-project = {
       Unit = {
         Description = "Hello Project";
@@ -25,17 +24,6 @@ in {
         WantedBy = [ "default.target" ];
       };
     };
-
-    # Package as System Wide
-    systemd.services.hello-project = {
-      description = "Hello Project";
-
-      wantedBy = [ "multi-user.target" ];
-
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${package}/bin/hello-project";
-      };
-    };
+    
   };
 }

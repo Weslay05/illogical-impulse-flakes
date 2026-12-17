@@ -1,10 +1,26 @@
 { 
-  stdenv, stdenvNoCC, makeWrapper,
-  quickshell, qt6, kdePackages,
-  gsettings-desktop-schemas,
+  lib, stdenv, stdenvNoCC, makeWrapper, makeFontsConf,
+  quickshellPackage, qt6, kdePackages, fontconfig,
+  material-symbols, rubik, nerd-fonts,
+  gsettings-desktop-schemas, fish, ddcutil, brightnessctl, networkmanager, lm_sensors, swappy, wl-clipboard, libqalculate, bash, hyprland,
   ... }:
 let
-  qs = quickshell.withModules [
+  runtimeDeps = [
+    fish
+    ddcutil
+    brightnessctl
+    networkmanager
+    lm_sensors
+    swappy
+    wl-clipboard
+    libqalculate
+    bash
+    hyprland
+  ];
+  fontconfig = makeFontsConf {
+    fontDirectories = [ material-symbols rubik nerd-fonts.caskaydia-cove ];
+  };
+  qs = quickshellPackage.withModules [
       qt6.qt5compat
       qt6.qtbase
       qt6.qtdeclarative
@@ -32,8 +48,7 @@ let
       kdePackages.kirigami
       kdePackages.kdialog
       kdePackages.syntax-highlighting #syntax-highlighting
-    ];
-
+  ];
 in
 
 stdenvNoCC.mkDerivation {
@@ -43,8 +58,11 @@ stdenvNoCC.mkDerivation {
   src = ./shell;
 
   nativeBuildInputs = [ makeWrapper ];
+  #buildInputs = [ qs ];
   dontBuild = true;
   dontPatchShebangs = true;
+
+  #propagatedBuildInputs = runtimeDeps;
 
   installPhase = ''
     mkdir -p $out/.config/quickshell/ii/
@@ -55,6 +73,8 @@ stdenvNoCC.mkDerivation {
 
     makeWrapper ${qs}/bin/qs \
       $out/bin/illogical-impulse \
+      --prefix PATH : "${lib.makeBinPath runtimeDeps}" \
+      --set FONTCONFIG_FILE "${fontconfig}" \
       --add-flags "-p $out/.config/quickshell/ii"
   '';
 }

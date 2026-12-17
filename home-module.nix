@@ -1,7 +1,7 @@
 { 
   self, config, lib, pkgs, 
 
-  lm_sensors, swappy, wl-clipboard, libqalculate, bash, jemalloc,
+  lm-sensors, swappy, wl-clipboard, libqalculate, bash, jemalloc,
   slurp, # Screenshot
   fuzzel, # Search
   songrec, # Music Recognition
@@ -12,6 +12,7 @@
   bc, uutils-coreutils-noprefix, xdg-user-dirs, yq-go, tesseract4, # illogical-impulse-basic
   nerd-fonts, material-symbols, # Fonts
   ... }:
+
 let
   cfg = config.programs.illogical-impulse;
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;

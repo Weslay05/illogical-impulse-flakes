@@ -1,12 +1,13 @@
 { 
   self, config, lib, pkgs, 
 
-  libdrm, cpptrace, jemalloc, geoclue2,
+  lm_sensors, swappy, wl-clipboard, libqalculate, bash, jemalloc,
   slurp, # Screenshot
   fuzzel, # Search
   songrec, # Music Recognition
   ddcutil, # Display Info and Control
   matugen, # To convert Wallpaper to Themes
+  geoclue2,
   
   bc, uutils-coreutils-noprefix, xdg-user-dirs, yq-go, tesseract4, # illogical-impulse-basic
   ... }:
@@ -30,8 +31,8 @@ in {
       matugen # To convert Wallpaper to Themes 
       (geoclue2.override { withDemoAgent = true; })
 
-      ### illogical-impulse-basic
-      bc uutils-coreutils-noprefix xdg-user-dirs yq-go tesseract4
+      bc uutils-coreutils-noprefix xdg-user-dirs yq-go tesseract4 # illogical-impulse-basic
+      nerd-fonts.noto material-symbols # Fonts
     ];
 
     systemd.services.illogical-impulse = {

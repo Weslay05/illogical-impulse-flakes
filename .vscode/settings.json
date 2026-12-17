@@ -3,5 +3,6 @@
         "dont",
         "pkgs",
         "stdenv"
-    ]
+    ],
+    "cmake.sourceDirectory": "/media/SanDisk-btrfs/Volume/Git/Weslay05/nix-flake-hello-world/src"
 }

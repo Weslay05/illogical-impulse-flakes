@@ -25,17 +25,29 @@ in {
     ];
 
     fonts.fontconfig.enable = true;
-
     programs.home-manager.enable = true;
 
     xdg.portal = {
       enable = true;
       extraPortals = [
+        pkgs.kdePackages.xdg-desktop-portal-kde
         pkgs.xdg-desktop-portal-gnome
         pkgs.xdg-desktop-portal-gtk
         pkgs.xdg-desktop-portal-wlr
-        pkgs.kdePackages.xdg-desktop-portal-kde
       ];
+
+      config = {
+        common = {
+          default = [ "gtk" "kde" ];
+        };
+        pantheon = {
+          default = [ "pantheon" "gtk" ];
+          "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+        };
+        x-cinnamon = {
+          default = [ "xapp" "gtk" ];
+        };
+      };
     };
 
     systemd.user.services.illogical-impulse = {

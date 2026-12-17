@@ -8,7 +8,7 @@ in {
     lib.mkEnableOption "Illogical-Impulse-Shell";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [
+    home.packages = [
       package
 
       # fonts

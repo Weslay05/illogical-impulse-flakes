@@ -1,6 +1,3 @@
 # nix-flake-hello-world
 
-use home.file.".config/quickshell/hello-project".source =
-  "${package}/share/hello-project/quickshell";
-
-To create a link into the package in home managers module.
+This is a Experimental Nix Flake for the Illogical Impulse shell of end-4 hyprland dots: https://github.com/end-4/dots-hyprland.git

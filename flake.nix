@@ -1,5 +1,5 @@
 {
-  description = "My Hello World project";
+  description = "Illogical Impulse Shell";
 
   outputs = { self, nixpkgs, ... }:
     let

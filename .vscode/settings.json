@@ -1,8 +1,23 @@
 {
     "cSpell.words": [
+        "cpptrace",
+        "ddcutil",
         "dont",
+        "fuzzel",
+        "geoclue",
+        "jemalloc",
+        "libdrm",
+        "matugen",
+        "nixpkgs",
+        "noprefix",
+        "passthru",
         "pkgs",
-        "stdenv"
+        "pname",
+        "quickshell",
+        "songrec",
+        "stdenv",
+        "tesseract",
+        "uutils"
     ],
     "cmake.sourceDirectory": "/media/SanDisk-btrfs/Volume/Git/Weslay05/nix-flake-hello-world/src"
 }

@@ -1,28 +1,64 @@
-{ self, config, lib, pkgs, ... }:
+{ 
+  self, config, lib, pkgs, 
+  libdrm, #libdrm
+  cpptrace, #cpptrace
+  jemalloc, #jemalloc
+  slurp, # Screenshot
+  fuzzel, # Search
+  songrec, # Music Recognition
+  ddcutil, # Advanced Display Info and Control
+  matugen, # To convert Wallpaper to Themes
+  (geoclue2.override { withDemoAgent = true; }),
 
+  ### illogical-impulse-basic
+  bc,
+  uutils-coreutils-noprefix,
+  xdg-user-dirs,
+  yq-go,
+  tesseract4,
+  ... }:
 let
-  cfg = config.programs.hello-project;
+  cfg = config.programs.illogical-impulse;
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
-  options.programs.hello-project.enable =
-    lib.mkEnableOption "Hello Project";
+  options.programs.illogical-impulse.enable =
+    lib.mkEnableOption "Illogical-Impulse-Shell";
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ package ];
+    home.packages = [
+      package
+      #vulkan-headers #vulkan-headers
+      libdrm
+      cpptrace
+      jemalloc
+      slurp # Screenshot
+      fuzzel # Search
+      songrec # Music Recognition
+      ddcutil # Advanced Display Info and Control
+      matugen # To convert Wallpaper to Themes
+      (geoclue2.override { withDemoAgent = true; })
 
-    systemd.user.services.hello-project = {
+      ### illogical-impulse-basic
+      bc #bc
+      uutils-coreutils-noprefix #coreutils
+      xdg-user-dirs #xdg-user-dirs
+      yq-go #go-yq
+      tesseract4
+    ];
+
+    systemd.user.services.illogical-impulse = {
       Unit = {
-        Description = "Hello Project";
+        Description = "Illogical Impulse Quickshell";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
       };
-
+    
       Service = {
-        Type = "oneshot";
-        ExecStart = "${package}/bin/hello-project";
+        ExecStart = "${package}/bin/illogical-impulse";
+        Restart = "on-failure";
       };
-
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
+    
+      Install.WantedBy = [ "graphical-session.target" ];
     };
     
   };

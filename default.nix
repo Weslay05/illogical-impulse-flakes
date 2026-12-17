@@ -8,6 +8,10 @@ stdenv.mkDerivation {
 
   dontUnpack = true;
 
+  # nativeBuildInputs = []; # Build tools
+  # buildInputs = []; # Build libraries
+  # propagatedBuildInputs = []; # propagated into apps depending on this
+
   #preInstall = '' '';
 
   installPhase = ''

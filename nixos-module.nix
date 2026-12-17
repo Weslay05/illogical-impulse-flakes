@@ -8,17 +8,31 @@ in {
     lib.mkEnableOption "Illogical-Impulse-Shell";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ package ];
+    environment.systemPackages = [
+      package
+
+      # fonts
+      pkgs.noto-fonts-emoji-blob-bin
+      pkgs.dejavu_fonts
+      pkgs.liberation_ttf
+      pkgs.nerd-fonts.noto
+      pkgs.nerd-fonts.symbols-only
+      pkgs.material-symbols
+      pkgs.material-icons
+      pkgs.nerd-fonts.jetbrains-mono
+      # pkgs.ttf-readex-pro # TODO: seems not available
+      pkgs.twemoji-color-font #ttf-twemoji
+    ];
 
     fonts.fontconfig.enable = true;
 
     xdg.portal = {
       enable = true;
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-gnome
-        xdg-desktop-portal-gtk
-        xdg-desktop-portal-wlr
-        kdePackages.xdg-desktop-portal-kde
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-wlr
+        pkgs.kdePackages.xdg-desktop-portal-kde
       ];
     };
 

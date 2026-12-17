@@ -1,17 +1,4 @@
-{ 
-  self, config, lib, pkgs, 
-
-  lm-sensors, swappy, wl-clipboard, libqalculate, bash, jemalloc,
-  slurp, # Screenshot
-  fuzzel, # Search
-  songrec, # Music Recognition
-  ddcutil, # Display Info and Control
-  matugen, # To convert Wallpaper to Themes
-  geoclue2,
-  
-  bc, uutils-coreutils-noprefix, xdg-user-dirs, yq-go, tesseract4, # illogical-impulse-basic
-  nerd-fonts, material-symbols, # Fonts
-  ... }:
+{ self, config, lib, pkgs, ... }:
 
 let
   cfg = config.services.illogical-impulse;
@@ -24,16 +11,16 @@ in {
     environment.systemPackages = [
       package
 
-      lm_sensors swappy wl-clipboard libqalculate bash jemalloc 
-      slurp # Screenshot 
-      fuzzel # Search 
-      songrec # Music Recognition 
-      ddcutil # Advanced Display Info and Control 
-      matugen # To convert Wallpaper to Themes 
-      (geoclue2.override { withDemoAgent = true; })
+      pkgs.lm_sensors pkgs.swappy pkgs.wl-clipboard pkgs.libqalculate pkgs.bash pkgs.jemalloc 
+      pkgs.slurp # Screenshot 
+      pkgs.fuzzel # Search 
+      pkgs.songrec # Music Recognition 
+      pkgs.ddcutil # Advanced Display Info and Control 
+      pkgs.matugen # To convert Wallpaper to Themes 
+      (pkgs.geoclue2.override { withDemoAgent = true; })
 
-      bc uutils-coreutils-noprefix xdg-user-dirs yq-go tesseract4 # illogical-impulse-basic
-      nerd-fonts.noto material-symbols # Fonts
+      pkgs.bc pkgs.uutils-coreutils-noprefix pkgs.xdg-user-dirs pkgs.yq-go pkgs.tesseract4 # illogical-impulse-basic
+      pkgs.nerd-fonts.noto pkgs.material-symbols # Fonts
     ];
 
     systemd.services.illogical-impulse = {

@@ -4,7 +4,7 @@ stdenv.mkDerivation {
   pname = "hello-project";
   version = "1.0";
 
-  src = ./hello.sh;
+  src = ./src/hello.sh;
 
   dontUnpack = true;
 

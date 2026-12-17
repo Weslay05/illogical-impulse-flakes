@@ -31,10 +31,41 @@ let
       pkgs.cpptrace #cpptrace
       pkgs.jemalloc #jemalloc
   ];
-  common-deps = builtins.filter
-    (line: line != "")
-    (builtins.split "\n" (builtins.readFile ./runtime-deps.txt));
-  runtimeDeps = qs ++ common-deps;
+  fontconfig = pkgs.makeFontsConf {
+    fontDirectories = [
+      pkgs.noto-fonts-emoji-blob-bin
+      pkgs.dejavu_fonts
+      pkgs.liberation_ttf
+      pkgs.nerd-fonts.noto
+      pkgs.nerd-fonts.symbols-only
+      pkgs.material-symbols
+      pkgs.material-icons
+    ];
+  };
+  runtimeDeps = [
+    qs
+
+    pkgs.lm_sensors
+    pkgs.swappy
+    pkgs.wl-clipboard
+    pkgs.libqalculate
+    pkgs.bash
+    pkgs.jemalloc
+    pkgs.slurp # Screenshot
+    pkgs.fuzzel # Search
+    pkgs.songrec # Music Recognition
+    pkgs.ddcutil # Advanced Display Info and Control
+    pkgs.matugen # To convert Wallpaper to Themes
+    (pkgs.geoclue2.override { withDemoAgent = true; })
+    pkgs.bc
+    pkgs.uutils-coreutils-noprefix
+    pkgs.xdg-user-dirs
+    pkgs.yq-go
+    pkgs.tesseract4
+    pkgs.libsecret # illogical-impulse-basic
+
+    pkgs.hyprpolkitagent
+  ];
 in
 
 stdenvNoCC.mkDerivation {
@@ -57,9 +88,10 @@ stdenvNoCC.mkDerivation {
 
     makeWrapper "${pkgs.bash}/bin/sh" \
       $out/bin/illogical-impulse \
-      --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" \
       --prefix PATH : "${lib.makeBinPath runtimeDeps}" \
-      --prefix out : "$out" \
+      --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" \
+      --prefix FONTCONFIG_FILE : "$fontconfig" \
+      --set out "$out" \
       --add-flags "$out/launcher.sh"
   '';
 }

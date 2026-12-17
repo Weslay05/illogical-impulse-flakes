@@ -24,30 +24,29 @@ in {
       pkgs.twemoji-color-font #ttf-twemoji
     ];
 
-    fonts.fontconfig.enable = true;
+    #fonts.fontconfig.enable = true;
 
-    xdg.portal = {
-      enable = true;
-      extraPortals = [
-        pkgs.kdePackages.xdg-desktop-portal-kde
-        pkgs.xdg-desktop-portal-gnome
-        pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-wlr
-      ];
-
-      config = {
-        common = {
-          default = [ "gtk" "kde" ];
-        };
-        pantheon = {
-          default = [ "pantheon" "gtk" ];
-          "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
-        };
-        x-cinnamon = {
-          default = [ "xapp" "gtk" ];
-        };
-      };
-    };
+    #xdg.portal = {
+    #  enable = true;
+    #  extraPortals = [
+    #    pkgs.kdePackages.xdg-desktop-portal-kde
+    #    pkgs.xdg-desktop-portal-gnome
+    #    pkgs.xdg-desktop-portal-gtk
+    #    pkgs.xdg-desktop-portal-wlr
+    #  ];
+    #  config = {
+    #    common = {
+    #      default = [ "gtk" "kde" ];
+    #    };
+    #    pantheon = {
+    #      default = [ "pantheon" "gtk" ];
+    #      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+    #    };
+    #    x-cinnamon = {
+    #      default = [ "xapp" "gtk" ];
+    #    };
+    #  };
+    #};
 
     systemd.services.illogical-impulse = {
       Unit = {

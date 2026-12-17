@@ -10,21 +10,9 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = [
       package
-
-      # fonts
-      pkgs.noto-fonts-emoji-blob-bin
-      pkgs.dejavu_fonts
-      pkgs.liberation_ttf
-      pkgs.nerd-fonts.noto
-      pkgs.nerd-fonts.symbols-only
-      pkgs.material-symbols
-      pkgs.material-icons
-      pkgs.nerd-fonts.jetbrains-mono
-      # pkgs.ttf-readex-pro # TODO: seems not available
-      pkgs.twemoji-color-font #ttf-twemoji
     ];
 
-    #fonts.fontconfig.enable = true;
+    fonts.fontconfig.enable = true;
     programs.home-manager.enable = true;
 
     xdg.portal = {

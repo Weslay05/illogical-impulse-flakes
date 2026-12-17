@@ -1,7 +1,6 @@
 { 
-  stdenvNoCC, quickshell,
-  qt6, makeWrapper,
-  kdePackages,
+  stdenv, stdenvNoCC, makeWrapper,
+  quickshell, qt6, kdePackages,
   gsettings-desktop-schemas,
   ... }:
 let
@@ -54,7 +53,7 @@ stdenvNoCC.mkDerivation {
 
     cp -r . $out/.config/quickshell/ii/
 
-    makeWrapper ${quickshell}/bin/qs \
+    makeWrapper ${qs}/bin/qs \
       $out/bin/illogical-impulse \
       --add-flags "-p $out/.config/quickshell/ii"
   '';

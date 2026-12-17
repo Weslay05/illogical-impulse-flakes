@@ -1,21 +1,14 @@
 { 
   self, config, lib, pkgs, 
-  libdrm, #libdrm
-  cpptrace, #cpptrace
-  jemalloc, #jemalloc
+
+  libdrm, cpptrace, jemalloc, (geoclue2.override { withDemoAgent = true; }),
   slurp, # Screenshot
   fuzzel, # Search
   songrec, # Music Recognition
-  ddcutil, # Advanced Display Info and Control
+  ddcutil, # Display Info and Control
   matugen, # To convert Wallpaper to Themes
-  (geoclue2.override { withDemoAgent = true; }),
-
-  ### illogical-impulse-basic
-  bc,
-  uutils-coreutils-noprefix,
-  xdg-user-dirs,
-  yq-go,
-  tesseract4,
+  
+  bc, uutils-coreutils-noprefix, xdg-user-dirs, yq-go, tesseract4, # illogical-impulse-basic
   ... }:
 
 let

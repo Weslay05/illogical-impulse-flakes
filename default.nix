@@ -37,6 +37,7 @@ let
   runtimeDeps = [
     qs
 
+    pkgs.upscayl
     pkgs.lm_sensors
     pkgs.bash
     pkgs.libsecret # illogical-impulse-basic

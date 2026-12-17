@@ -1,11 +1,11 @@
 { 
-  stdenvNoCC, quickshell,
+  stdenvNoCC, quickshellPackage,
   qt6, makeWrapper,
   kdePackages,
   gsettings-desktop-schemas,
   ... }:
 let
-  qs = quickshell.withModules [
+  qs = quickshellPackage.withModules [
       qt6.qt5compat
       qt6.qtbase
       qt6.qtdeclarative
@@ -43,17 +43,14 @@ stdenvNoCC.mkDerivation {
 
   src = ./shell;
 
-  nativeBuildInputs = [ cmake ninja ]; # Build tools
-  # buildInputs = []; # Build libraries
-  # propagatedBuildInputs = []; # propagated into apps depending on this
+  #dontUnpack = true;
+  #dontBuild = true;
+  dontPatchShebangs = true;
 
-  #preInstall = '' '';
+  buildInputs = [ makeWrapper ];
 
   installPhase = ''
     mkdir -p $out/.config/quickshell/ii/
-    mkdir -p $out/.local/share/quickshell/
-    mkdir -p $out/bin
-
     cp -r . $out/.config/quickshell/ii/
 
     makeWrapper ${qs}/bin/qs \
@@ -61,13 +58,3 @@ stdenvNoCC.mkDerivation {
       --add-flags "-p $out/.config/quickshell/ii"
   '';
 }
-
-=======
-    cp -r . $out/.config/quickshell/ii/
-
-    makeWrapper ${quickshell}/bin/qs \
-      $out/bin/illogical-impulse \
-      --add-flags "-p $out/.config/quickshell/ii"
-  '';
-}
->>>>>>> 9fdfe3d (First major wall)

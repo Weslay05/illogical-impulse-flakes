@@ -5,9 +5,6 @@
   gsettings-desktop-schemas,
   ... }:
 let
-  fontconfig = makeFontsConf {
-    fontDirectories = [ material-symbols rubik nerd-fonts.caskaydia-cove ];
-  };
   qs = quickshellPackage.withModules [
       qt6.qt5compat
       qt6.qtbase

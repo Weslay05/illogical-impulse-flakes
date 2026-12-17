@@ -9,6 +9,7 @@
   matugen, # To convert Wallpaper to Themes
   
   bc, uutils-coreutils-noprefix, xdg-user-dirs, yq-go, tesseract4, # illogical-impulse-basic
+  nerd-fonts, material-symbols, # Fonts
   ... }:
 let
   cfg = config.programs.illogical-impulse;
@@ -29,8 +30,8 @@ in {
       matugen # To convert Wallpaper to Themes 
       (geoclue2.override { withDemoAgent = true; })
 
-      ### illogical-impulse-basic
-      bc uutils-coreutils-noprefix xdg-user-dirs yq-go tesseract4
+      bc uutils-coreutils-noprefix xdg-user-dirs yq-go tesseract4 # illogical-impulse-basic
+      nerd-fonts.noto material-symbols # Fonts
     ];
 
     systemd.user.services.illogical-impulse = {

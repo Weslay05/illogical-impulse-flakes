@@ -1,7 +1,7 @@
 { 
   self, config, lib, pkgs, 
 
-  libdrm, cpptrace, jemalloc, (geoclue2.override { withDemoAgent = true; }),
+  libdrm, cpptrace, jemalloc, geoclue2,
   slurp, # Screenshot
   fuzzel, # Search
   songrec, # Music Recognition

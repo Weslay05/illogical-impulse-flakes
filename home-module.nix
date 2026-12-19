@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 
 let
   cfg = config.programs.illogical-impulse;
@@ -8,7 +8,7 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = cfg.package;
+      # default-package = ... # Apparently Impossible
       description = "Package for Illogical Impulse Shell.";
     };
   };
@@ -32,12 +32,10 @@ in {
 
       config = {
         common.default = [ "gtk" "kde" ];
-
         pantheon = {
           default = [ "pantheon" "gtk" ];
           "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
         };
-
         x-cinnamon.default = [ "xapp" "gtk" ];
       };
     };
@@ -48,12 +46,10 @@ in {
         PartOf = [ "graphical-session.target" ];
         After = [ "graphical-session.target" ];
       };
-    
       Service = {
         ExecStart = "${cfg.package}/bin/illogical-impulse";
         Restart = "on-failure";
       };
-    
       Install.WantedBy = [ "graphical-session.target" ];
     };
     

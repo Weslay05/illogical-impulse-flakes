@@ -10,12 +10,12 @@ To Import a Flake input into Home-Manager or normal system layer do something li
 
 1. import a module
 
-- For Home Manager: `inputs.hello-test.homeManagerModules.default`
-- System Wide: `inputs.hello-test.nixosModules.default`
+- For Home Manager: `inputs.example-module.homeManagerModules.default`
+- System Wide: `inputs.example-module.nixosModules.default`
 
 2. Activate Service
 
-- System Wide: `services.hello-project.enable = true;`
-- For Home Manager: `programs.hello-project.enable = true;`
+- System Wide: `services.example-module.enable = true;`
+- For Home Manager: `programs.example-module.enable = true;`
 
-You can ignore this for pure Packages then just use `inputs.hello-test.packages.${pkgs.stdenv.hostPlatform.system}.default`
+You can ignore this for pure Packages then just use `inputs.example-module.packages.${pkgs.stdenv.hostPlatform.system}.default`

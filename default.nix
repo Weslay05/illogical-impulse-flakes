@@ -1,6 +1,5 @@
-{ 
-  lib, stdenvNoCC, quickshellPackage, pkgs,
-  ... }:
+{ lib, stdenvNoCC, quickshellPackage, pkgs, ... }:
+
 let
   qs = quickshellPackage.withModules [
       pkgs.kdePackages.qtwayland

@@ -1,10 +1,12 @@
 {
   description = "Illogical Impulse Shell";
+
   inputs = {
     nixpkgs = { url = "github:NixOS/nixpkgs/nixos-unstable"; };
     quickshell = { url = "github:quickshell-mirror/quickshell"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
-  outputs = { quickshell, self, nixpkgs, ... }:
+
+  outputs = { self, nixpkgs, quickshell, ... }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
@@ -15,7 +17,6 @@
             quickshellPackage = quickshell.packages.${system}.default;
           };
       });
-
       nixosModules.default = {
         imports = [ ./nixos-module.nix ];
       };

@@ -1,15 +1,20 @@
-{ self, config, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.services.illogical-impulse;
-  package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
-  options.services.illogical-impulse.enable =
-    lib.mkEnableOption "Illogical-Impulse-Shell";
+  options.services.illogical-impulse = {
+    enable = lib.mkEnableOption "Illogical Impulse Shell";
+
+    package = lib.mkOption {
+      type = lib.types.package;
+      description = "Package for Illogical Impulse Shell.";
+    };
+  };
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
-      package
+      cfg.package
     ];
 
     fonts.fontconfig.enable = true;
@@ -22,34 +27,32 @@ in {
         pkgs.xdg-desktop-portal-gtk
         pkgs.xdg-desktop-portal-wlr
       ];
+
       config = {
-        common = {
-          default = [ "gtk" "kde" ];
-        };
+        common.default = [ "gtk" "kde" ];
+
         pantheon = {
           default = [ "pantheon" "gtk" ];
           "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
         };
-        x-cinnamon = {
-          default = [ "xapp" "gtk" ];
-        };
+
+        x-cinnamon.default = [ "xapp" "gtk" ];
       };
     };
 
-    systemd.services.illogical-impulse = {
+    systemd.user.services.illogical-impulse = {
       Unit = {
         Description = "Illogical Impulse Quickshell";
         PartOf = [ "graphical-session.target" ];
         After = [ "graphical-session.target" ];
       };
-    
+
       Service = {
-        ExecStart = "${package}/bin/illogical-impulse";
+        ExecStart = "${cfg.package}/bin/illogical-impulse";
         Restart = "on-failure";
       };
-    
+
       Install.WantedBy = [ "graphical-session.target" ];
     };
-    
   };
 }

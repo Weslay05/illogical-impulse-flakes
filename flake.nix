@@ -15,10 +15,13 @@
             quickshellPackage = quickshell.packages.${system}.default;
           };
       });
-      
+
+      nixosModules.default = {
+        imports = [ ./nixos-module.nix ];
+      };
+
       homeManagerModules.default = {
         imports = [ ./home-module.nix ];
-        _module.args.self = self;
       };
     };
 }

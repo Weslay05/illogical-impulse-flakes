@@ -1,15 +1,20 @@
-{ self, config, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.programs.illogical-impulse;
-  package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
-  options.programs.illogical-impulse.enable =
-    lib.mkEnableOption "Illogical-Impulse-Shell";
+  options.programs.illogical-impulse = {
+    enable = lib.mkEnableOption "Illogical Impulse Shell";
+
+    package = lib.mkOption {
+      type = lib.types.package;
+      description = "Package for Illogical Impulse Shell.";
+    };
+  };
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      package
+      cfg.package
     ];
 
     fonts.fontconfig.enable = true;
@@ -23,17 +28,16 @@ in {
         pkgs.xdg-desktop-portal-gtk
         pkgs.xdg-desktop-portal-wlr
       ];
+
       config = {
-        common = {
-          default = [ "gtk" "kde" ];
-        };
+        common.default = [ "gtk" "kde" ];
+
         pantheon = {
           default = [ "pantheon" "gtk" ];
           "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
         };
-        x-cinnamon = {
-          default = [ "xapp" "gtk" ];
-        };
+
+        x-cinnamon.default = [ "xapp" "gtk" ];
       };
     };
 
@@ -45,7 +49,7 @@ in {
       };
     
       Service = {
-        ExecStart = "${package}/bin/illogical-impulse";
+        ExecStart = "${cfg.package}/bin/illogical-impulse";
         Restart = "on-failure";
       };
     

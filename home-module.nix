@@ -8,6 +8,7 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
+      default = cfg.package;
       description = "Package for Illogical Impulse Shell.";
     };
   };

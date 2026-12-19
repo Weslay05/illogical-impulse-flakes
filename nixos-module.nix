@@ -16,6 +16,13 @@ in {
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
       cfg.package
+      pkgs.hyprland
+      pkgs.hypridle
+      pkgs.hyprshot
+      pkgs.hyprlock
+      pkgs.hyprpolkitagent
+      pkgs.hyprpicker
+      pkgs.kitty
     ];
 
     fonts.fontconfig.enable = true;

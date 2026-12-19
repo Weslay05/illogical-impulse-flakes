@@ -53,7 +53,6 @@ let
     pkgs.lm_sensors
     pkgs.bash
     pkgs.libsecret # illogical-impulse-basic
-    pkgs.hyprpolkitagent
 
     ##### Sure #####
     ## Basic cli tool
@@ -64,7 +63,6 @@ let
     pkgs.dbus pkgs.xlsclients
     pkgs.foot
     pkgs.kdePackages.kconfig
-    pkgs.hyprlock
     #pkgs.pamtester # Maintainerless
 
     ### illogical-impulse-audio
@@ -88,7 +86,6 @@ let
     pkgs.wget
     pkgs.ripgrep
     pkgs.j
-    pkgs.xdg-user-dirs
     pkgs.rsync
     pkgs.yq-go
 
@@ -105,7 +102,6 @@ let
 
     pkgs.fish
     pkgs.fontconfig
-    #pkgs.kitty
     pkgs.matugen
     pkgs.xdg-user-dirs
     pkgs.xdg-user-dirs-gtk
@@ -134,7 +130,6 @@ let
     pkgs.gobject-introspection
 
     ### illogical-impulse-screencapture
-    pkgs.hyprshot
     pkgs.slurp
     pkgs.swappy
     pkgs.tesseract
@@ -149,9 +144,6 @@ let
     pkgs.fuzzel
     pkgs.glib
     pkgs.imagemagick
-    #pkgs.hypridle
-    pkgs.hyprlock
-    pkgs.hyprpicker
     pkgs.songrec
     pkgs.translate-shell
     pkgs.wlogout

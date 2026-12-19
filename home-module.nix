@@ -8,7 +8,7 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
-      # default-package = ... # Apparently Impossible
+      # default = cfg.package; Calling yourself is illegal
       description = "Package for Illogical Impulse Shell.";
     };
   };

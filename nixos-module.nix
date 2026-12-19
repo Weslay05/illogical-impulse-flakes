@@ -1,4 +1,4 @@
-{ self, config, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.services.illogical-impulse;
@@ -40,16 +40,16 @@ in {
     };
 
     systemd.user.services.illogical-impulse = {
-      Unit = {
-        Description = "Illogical Impulse Quickshell";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-      };
-      Service = {
+      description = "Illogical Impulse Quickshell";
+      
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      
+      serviceConfig = {
         ExecStart = "${cfg.package}/bin/illogical-impulse";
         Restart = "on-failure";
       };
-      Install.WantedBy = [ "graphical-session.target" ];
     };
 
   };

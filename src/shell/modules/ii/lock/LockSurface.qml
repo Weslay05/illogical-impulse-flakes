@@ -310,7 +310,7 @@ MouseArea {
 
         IconToolbarButton {
             id: sleepButton
-            onClicked: Session.suspend()
+            //onClicked: Session.suspend()
             text: "dark_mode"
         }
 
